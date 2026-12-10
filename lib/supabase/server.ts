@@ -1,7 +1,6 @@
+
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-
-type CookieToSet = { name: string; value: string; options: any };
 
 export async function createClient() {
   const cookieStore = await cookies();
@@ -14,16 +13,16 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll();
         },
-        setAll(cookiesToSet: CookieToSet[]) {
+        setAll(cookiesToSet) {
           try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
+            cookiesToSet.forEach(({ name, value, options }) => {
+              cookieStore.set(name, value, options);
+            });
           } catch {
-            // Server Components cannot write cookies; middleware refreshes sessions.
+            // Middleware handles session refresh.
           }
-        }
-      }
+        },
+      },
     }
   );
 }
